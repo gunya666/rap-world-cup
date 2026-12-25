@@ -9,50 +9,26 @@
 main{max-width:900px;margin:auto;padding:24px 16px 60px}.hero{text-align:center;padding:24px 0 18px}.eyebrow{letter-spacing:.25em;color:var(--accent);font-weight:800;font-size:12px}.hero h1{font-size:clamp(34px,8vw,64px);line-height:1;margin:12px 0}.hero p,.muted{color:var(--muted)}.panel{background:linear-gradient(145deg,#1a1a24,#111117);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}
 input,button{font:inherit}input{width:100%;padding:13px;border-radius:10px;border:1px solid var(--line);background:#09090d;color:white;margin:8px 0 12px}
 button{border:1px solid var(--line);background:#242430;color:white;padding:13px 16px;border-radius:11px;font-weight:750;cursor:pointer}button:hover{border-color:var(--accent)}button.primary{background:var(--accent);color:#101010;border-color:var(--accent)}button:disabled{opacity:.35;cursor:not-allowed}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#0d0d13;border:1px solid var(--line);padding:12px;border-radius:12px;text-align:center}.stat b{display:block;font-size:25px}.round{margin-top:24px}.round h2{font-size:21px}.match{border:1px solid var(--line);border-radius:14px;padding:13px;margin:10px 0;background:#111119}.matchhead{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:10px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choices button{min-height:64px}.choices button.selected{border:2px solid var(--accent);background:#252b16}.choices button small{display:block;color:var(--muted);font-weight:400}.hidden{display:none!important}.notice{font-size:13px;color:var(--muted)}.champ{font-size:32px;color:var(--accent);font-weight:900;text-align:center}.bar{height:8px;background:#30303c;border-radius:9px;overflow:hidden}.bar span{display:block;height:100%;background:var(--accent);width:0}.tag{color:var(--accent);font-size:12px;font-weight:800}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#0d0d13;border:1px solid var(--line);padding:12px;border-radius:12px;text-align:center}.stat b{display:block;font-size:25px}.round{margin-top:24px}.round h2{font-size:21px}.match{border:1px solid var(--line);border-radius:14px;padding:13px;margin:10px 0;background:#111119}.matchhead{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:10px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choices button{min-height:64px}.choices button.selected{border:2px solid var(--accent);background:#252b16}.hidden{display:none!important}.notice{font-size:13px;color:var(--muted)}.champ{font-size:32px;color:var(--accent);font-weight:900;text-align:center}.bar{height:8px;background:#30303c;border-radius:9px;overflow:hidden}.bar span{display:block;height:100%;background:var(--accent);width:0}.tag{color:var(--accent);font-size:12px;font-weight:800}
 @media(max-width:520px){.choices{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.row button{width:100%}}
-</style>
-</head>
+</style></head>
 <body><main>
 <header class="hero"><div class="eyebrow">THE ULTIMATE RAP TOURNAMENT</div><h1>RAP WORLD CUP <span style="color:var(--accent)">64</span></h1><p>Выбирай победителей. Определи короля зарубежного рэпа.</p></header>
-<section class="panel" id="setup">
-  <h2>Войди в турнир</h2>
-  <label for="nickname">Твой никнейм</label><input id="nickname" maxlength="24" placeholder="Например, BOSS">
-  <div class="row"><button class="primary" id="start">Начать голосование</button><button id="share">Поделиться ссылкой</button></div>
-  <p class="notice">Голосование каждого участника хранится отдельно. Общая статистика появится после подключения базы данных.</p>
-</section>
-<section id="app" class="hidden">
-  <section class="panel">
-    <div class="row"><div><div class="tag">УЧАСТНИК</div><b id="who"></b></div><div><div class="tag">ПРОГРЕСС</div><b id="progress">0 / 63</b></div></div>
-    <div class="bar" style="margin-top:12px"><span id="bar"></span></div>
-    <p class="notice" id="sync-status">Локальный режим предпросмотра — для общего голосования подключите Supabase по инструкции.</p>
-  </section>
-  <div id="bracket"></div>
-  <section class="panel hidden" id="winner"><div class="tag" style="text-align:center">ТВОЙ ЧЕМПИОН</div><div class="champ" id="champion"></div></section>
-  <div class="row"><button id="reset">Сбросить мои голоса</button><button id="share2" class="primary">Отправить другу</button></div>
-</section>
-<footer class="notice" style="text-align:center;margin-top:30px">RAP WORLD CUP 64 · Fan-made tournament</footer>
-</main>
+<section class="panel" id="setup"><h2>Войди в турнир</h2><label for="nickname">Твой никнейм</label><input id="nickname" maxlength="24" placeholder="Например, BOSS"><div class="row"><button class="primary" id="start">Начать голосование</button><button id="share">Поделиться ссылкой</button></div><p class="notice">Выборы сохраняются в этом браузере. Для общей статистики между друзьями потребуется подключить базу данных.</p></section>
+<section id="app" class="hidden"><section class="panel"><div class="row"><div><div class="tag">УЧАСТНИК</div><b id="who"></b></div><div><div class="tag">ПРОГРЕСС</div><b id="progress">0 / 63</b></div></div><div class="bar" style="margin-top:12px"><span id="bar"></span></div><p class="notice">Твои выборы сохраняются автоматически на этом устройстве.</p></section><div id="bracket"></div><section class="panel hidden" id="winner"><div class="tag" style="text-align:center">ТВОЙ ЧЕМПИОН</div><div class="champ" id="champion"></div></section><div class="row"><button id="reset">Сбросить мои голоса</button><button id="share2" class="primary">Отправить другу</button></div></section>
+<footer class="notice" style="text-align:center;margin-top:30px">RAP WORLD CUP 64 · Fan-made tournament</footer></main>
 <script>
-const entrants = [
-"Eminem","2Pac","The Notorious B.I.G.","Nas","Jay-Z","Snoop Dogg","Ice Cube","50 Cent",
-"DMX","Dr. Dre","LL Cool J","Rakim","Method Man","Busta Rhymes","Ludacris","Missy Elliott",
-"Kendrick Lamar","Drake","J. Cole","Kanye West","Tyler, The Creator","Travis Scott","Lil Wayne","Nicki Minaj",
-"A$AP Rocky","Childish Gambino","Pusha T","21 Savage","Big Sean","Joey Bada$$","Logic","Mac Miller",
-"Playboi Carti","Future","Young Thug","Lil Uzi Vert","Lil Baby","Gunna","Yeat","Ken Carson",
-"Destroy Lonely","Don Toliver","Roddy Ricch","Polo G","NLE Choppa","XXXTentacion","Juice WRLD","Pop Smoke",
-"Earl Sweatshirt","A Boogie wit da Hoodie","Chief Keef","Kodak Black","Offset","Quavo","Takeoff","Lil Durk",
-"Wiz Khalifa","Meek Mill","Rick Ross","French Montana","Tyga","6ix9ine","Schoolboy Q","Vince Staples"
-];
+const entrants=["Eminem","2Pac","The Notorious B.I.G.","Nas","Jay-Z","Snoop Dogg","Ice Cube","50 Cent","DMX","Dr. Dre","LL Cool J","Rakim","Method Man","Busta Rhymes","Ludacris","Missy Elliott","Kendrick Lamar","Drake","J. Cole","Kanye West","Tyler, The Creator","Travis Scott","Lil Wayne","Nicki Minaj","A$AP Rocky","Childish Gambino","Pusha T","21 Savage","Big Sean","Joey Bada$$","Logic","Mac Miller","Playboi Carti","Future","Young Thug","Lil Uzi Vert","Lil Baby","Gunna","Yeat","Ken Carson","Destroy Lonely","Don Toliver","Roddy Ricch","Polo G","NLE Choppa","XXXTentacion","Juice WRLD","Pop Smoke","Earl Sweatshirt","A Boogie wit da Hoodie","Chief Keef","Kodak Black","Offset","Quavo","Takeoff","Lil Durk","Wiz Khalifa","Meek Mill","Rick Ross","French Montana","Tyga","6ix9ine","Schoolboy Q","Vince Staples"];
 const roundNames=["1/32 финала","1/16 финала","1/8 финала","1/4 финала","Полуфинал","Финал"];
-let nickname="", picks={};
 const $=id=>document.getElementById(id);
-function share(){if(navigator.share) navigator.share({title:"RAP WORLD CUP 64",text:"Выбирай лучшего зарубежного рэпера!",url:location.href}).catch(()=>{});else navigator.clipboard?.writeText(location.href).then(()=>alert("Ссылка скопирована"))}
-$("share").onclick=share;$("share2").onclick=share;
-$("start").onclick=()=>{nickname=$("nickname").value.trim()||"Гость";$("who").textContent=nickname; $("setup").classList.add("hidden");$("app").classList.remove("hidden");render()};
-$("reset").onclick=()=>{if(confirm("Сбросить все твои голоса?")){picks={};render()}};
-function rounds(){let arr=[Array.from({length:32},(_,i)=>[entrants[i*2],entrants[i*2+1]])];for(let r=1;r<6;r++){let prev=arr[r-1];arr.push(Array.from({length:prev.length/2},(_,i)=>[picks[`${r-1}-${i*2}`]||null,picks[`${r-1}-${i*2+1}`]||null]))}return arr}
-function choose(r,m,name){picks[`${r}-${m}`]=name;for(let rr=r+1;rr<6;rr++)for(let mm=0;mm<32;mm++)delete picks[`${rr}-${mm}`];render()}
-function render(){const data=rounds();let count=Object.keys(picks).length;$("progress").textContent=`${count} / 63`;$("bar").style.width=(count/63*100)+"%";let html="";data.forEach((round,r)=>{html+=`<section class="round"><h2>${roundNames[r]} <span class="muted">· ${round.length} пар</span></h2>`;round.forEach((pair,m)=>{html+=`<div class="match"><div class="matchhead"><span>ПРОТИВОСТОЯНИЕ ${m+1}</span><span>${picks[`${r}-${m}`]?"ВЫБРАНО":"ВЫБЕРИ ПОБЕДИТЕЛЯ"}</span></div><div class="choices">`;pair.forEach(p=>{if(p){let sel=picks[`${r}-${m}`]===p;html+=`<button class="${sel?"selected":""}" onclick="choose(${r},${m},${JSON.stringify(p).replaceAll("'","&#39;")})">${sel?"🏆 ":""}${p}</button>`}else html+=`<button disabled>Ожидает победителя</button>`});html+="</div></div>"});html+="</section>"});$("bracket").innerHTML=html;let champ=picks["5-0"];if(champ){$("winner").classList.remove("hidden");$("champion").textContent=champ}else $("winner").classList.add("hidden")}
-window.choose=choose;
+let nickname="",picks={};
+function loadPicks(){try{const saved=JSON.parse(localStorage.getItem("rapWorldCup64Picks")||"{}");if(saved&&typeof saved==="object")picks=saved}catch(e){picks={}}}
+function savePicks(){try{localStorage.setItem("rapWorldCup64Picks",JSON.stringify(picks))}catch(e){console.warn("Не удалось сохранить выборы",e)}}
+function share(){if(navigator.share)navigator.share({title:"RAP WORLD CUP 64",text:"Выбирай лучшего зарубежного рэпера!",url:location.href}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(location.href).then(()=>alert("Ссылка скопирована")).catch(()=>alert(location.href));else alert(location.href)}
+$("share").addEventListener("click",share);$("share2").addEventListener("click",share);
+$("start").addEventListener("click",()=>{nickname=$("nickname").value.trim()||"Гость";$("who").textContent=nickname;loadPicks();$("setup").classList.add("hidden");$("app").classList.remove("hidden");render()});
+$("reset").addEventListener("click",()=>{if(confirm("Сбросить все твои голоса?")){picks={};savePicks();render()}});
+function getRounds(){const arr=[Array.from({length:32},(_,i)=>[entrants[i*2],entrants[i*2+1]])];for(let r=1;r<6;r++){const prev=arr[r-1];arr.push(Array.from({length:prev.length/2},(_,i)=>[picks[`${r-1}-${i*2}`]||null,picks[`${r-1}-${i*2+1}`]||null]))}return arr}
+function choose(r,m,name){picks[`${r}-${m}`]=name;for(let rr=r+1;rr<6;rr++){for(let mm=0;mm<32;mm++)delete picks[`${rr}-${mm}`]}savePicks();render()}
+function render(){const data=getRounds(),count=Object.keys(picks).length;$("progress").textContent=`${count} / 63`;$("bar").style.width=(count/63*100)+"%";const root=$("bracket");root.replaceChildren();data.forEach((round,r)=>{const section=document.createElement("section");section.className="round";const h=document.createElement("h2");h.textContent=`${roundNames[r]} · ${round.length} пар`;section.appendChild(h);round.forEach((pair,m)=>{const card=document.createElement("div");card.className="match";const head=document.createElement("div");head.className="matchhead";const label=document.createElement("span");label.textContent=`ПРОТИВОСТОЯНИЕ ${m+1}`;const status=document.createElement("span");status.textContent=picks[`${r}-${m}`]?"ВЫБРАНО":"ВЫБЕРИ ПОБЕДИТЕЛЯ";head.append(label,status);card.appendChild(head);const choices=document.createElement("div");choices.className="choices";pair.forEach(player=>{const btn=document.createElement("button");if(player){btn.type="button";btn.textContent=(picks[`${r}-${m}`]===player?"🏆 ":"")+player;if(picks[`${r}-${m}`]===player)btn.classList.add("selected");btn.addEventListener("click",()=>choose(r,m,player))}else{btn.textContent="Ожидает победителя";btn.disabled=true}choices.appendChild(btn)});card.appendChild(choices);section.appendChild(card)});root.appendChild(section)});const champ=picks["5-0"];if(champ){$("winner").classList.remove("hidden");$("champion").textContent=champ}else $("winner").classList.add("hidden")}
 </script></body></html>
